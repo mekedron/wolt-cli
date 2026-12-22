@@ -1,6 +1,7 @@
 package main
 
 import (
+	"encoding/json"
 	"strings"
 	"testing"
 
@@ -13,6 +14,21 @@ func TestValidateCheckoutResultAcceptsSerializedContent(t *testing.T) {
 			Text: `{"applied_delivery_mode":"standard","available_delivery_modes":["standard","priority"],"data":{"payable_amount":500},"requested_delivery_mode":"standard","status":"ready","summary":"checkout ready"}`,
 		}},
 		StructuredContent: readyCheckoutData(),
+	}
+	if err := validateCheckoutResult(result, "standard"); err != nil {
+		t.Fatal(err)
+	}
+}
+
+// The SDK decodes numbers received from the wire as json.Number.
+func TestValidateCheckoutResultAcceptsJSONNumbers(t *testing.T) {
+	data := readyCheckoutData()
+	data["data"] = map[string]any{"payable_amount": json.Number("500")}
+	result := &mcp.CallToolResult{
+		Content: []mcp.Content{&mcp.TextContent{
+			Text: `{"applied_delivery_mode":"standard","available_delivery_modes":["standard","priority"],"data":{"payable_amount":500},"requested_delivery_mode":"standard","status":"ready","summary":"checkout ready"}`,
+		}},
+		StructuredContent: data,
 	}
 	if err := validateCheckoutResult(result, "standard"); err != nil {
 		t.Fatal(err)

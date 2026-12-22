@@ -380,6 +380,10 @@ func TestHandleCheckoutPreviewRejectsUnconfirmedOrMismatchedDeliveryMode(t *test
 			if result == nil || !result.IsError {
 				t.Fatalf("result = %#v, want tool error", result)
 			}
+			structured, ok := result.StructuredContent.(CheckoutPreviewOutput)
+			if !ok || structured.Status != "delivery_mode_unavailable" {
+				t.Fatalf("structuredContent = %#v, want the typed output", result.StructuredContent)
+			}
 			if out.Status != "delivery_mode_unavailable" ||
 				out.Error == nil ||
 				out.Error.Code != "DELIVERY_MODE_UNAVAILABLE" {

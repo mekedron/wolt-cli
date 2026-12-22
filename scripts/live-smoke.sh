@@ -65,6 +65,12 @@ readonly OPTIONS_MAX_PROBES=12
 export WOLT_MCP_BIN="${WOLT_MCP_BIN:-./bin/wolt-mcp}"
 readonly WOLT_MCP_BIN
 
+# Wolt throttles shared CI runner IPs now and then. A rate-limited step is
+# retried with a doubling delay (capped at 60s) until the retry budget shared
+# by the whole run is spent; after that it fails like any other step.
+retry_delay_initial="${WOLT_SMOKE_RETRY_DELAY:-15}"
+retry_budget="${WOLT_SMOKE_RETRY_BUDGET:-240}"
+
 mkdir -p "${SMOKE_DIR}"
 
 pass=0
@@ -272,6 +278,7 @@ load_venue_menu() {
 # run_validated "label" validator cmd args...
 # Captures stdout JSON to ${SMOKE_DIR}/<label>.json. Stderr to
 # ${SMOKE_DIR}/<label>.err and delegates result classification to validator.
+# Retries WOLT_RATE_LIMITED, so use it only for commands that do not mutate.
 run_validated() {
   local label="$1" validator="$2"
   shift 2
@@ -279,12 +286,25 @@ run_validated() {
   local out="${SMOKE_DIR}/${slug}.json"
   local err="${SMOKE_DIR}/${slug}.err"
   local rc
+  local delay="${retry_delay_initial}"
   printf "[%s] %-22s ... " "$(date -u +%H:%M:%S)" "${label}"
-  if "$@" --format json >"${out}" 2>"${err}"; then
-    rc=0
-  else
-    rc=$?
-  fi
+  while true; do
+    if "$@" --format json >"${out}" 2>"${err}"; then
+      rc=0
+    else
+      rc=$?
+    fi
+    if [ "${rc}" -eq 0 ] || ! is_rate_limited "${out}" || [ "${retry_budget}" -lt "${delay}" ]; then
+      break
+    fi
+    printf "rate-limited, retry in %ss ... " "${delay}"
+    sleep "${delay}"
+    retry_budget=$((retry_budget - delay))
+    delay=$((delay * 2))
+    if [ "${delay}" -gt 60 ]; then
+      delay=60
+    fi
+  done
   if "${validator}" "${out}" "${rc}"; then
     printf "ok (%s bytes)\n" "$(wc -c <"${out}" | tr -d ' ')"
     pass=$((pass + 1))
@@ -304,6 +324,10 @@ run_validated() {
   } | redact | sed 's/^/    | /' | head -20 || true
   fail=$((fail + 1))
   failures+=("${label}")
+}
+
+is_rate_limited() {
+  jq -e '.error.code == "WOLT_RATE_LIMITED"' "$1" >/dev/null 2>&1
 }
 
 is_success_result() {

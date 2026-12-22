@@ -167,7 +167,7 @@ func validateContent(result *mcp.CallToolResult, data map[string]any, summary st
 		return fmt.Errorf("content is not the serialized structured result: %q", text)
 	}
 	if !reflect.DeepEqual(content, data) {
-		return fmt.Errorf("content JSON differs from the structured result: content=%q", text)
+		return fmt.Errorf("content JSON differs from the structured result")
 	}
 	return nil
 }
@@ -237,38 +237,23 @@ func coordsFromEnv() (lat float64, lon float64, ok bool, err error) {
 	return lat, lon, true, nil
 }
 
-// structuredData normalises the tool's StructuredContent (which the SDK may hand
-// back as a json.RawMessage or an already-decoded map) into a map.
+// structuredData normalises the tool's StructuredContent into a map by
+// re-encoding it. An already-decoded map is re-encoded too: the SDK decodes
+// numbers as json.Number, which never equals the float64 values that
+// validateContent decodes from Content.
 func structuredData(result *mcp.CallToolResult) map[string]any {
-	switch sc := result.StructuredContent.(type) {
-	case nil:
+	if result.StructuredContent == nil {
 		return nil
-	case map[string]any:
-		return sc
-	case json.RawMessage:
-		var out map[string]any
-		if err := json.Unmarshal(sc, &out); err != nil {
-			return nil
-		}
-		return out
-	case []byte:
-		var out map[string]any
-		if err := json.Unmarshal(sc, &out); err != nil {
-			return nil
-		}
-		return out
-	default:
-		// Re-marshal whatever concrete type the SDK used, then decode to a map.
-		raw, err := json.Marshal(sc)
-		if err != nil {
-			return nil
-		}
-		var out map[string]any
-		if err := json.Unmarshal(raw, &out); err != nil {
-			return nil
-		}
-		return out
 	}
+	raw, err := json.Marshal(result.StructuredContent)
+	if err != nil {
+		return nil
+	}
+	var out map[string]any
+	if err := json.Unmarshal(raw, &out); err != nil {
+		return nil
+	}
+	return out
 }
 
 func firstText(result *mcp.CallToolResult) string {
