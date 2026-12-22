@@ -124,7 +124,7 @@ func (tc *ToolCtx) handleCheckoutPreview(ctx context.Context, _ *mcp.CallToolReq
 	if len(issues) > 0 {
 		unavailable := checkoutUnavailableItems(issues, basket)
 		summary := "checkout preview blocked: " + catalogitem.FormatValidationIssues(issues)
-		return checkoutErrorResult(summary), CheckoutPreviewOutput{
+		return checkoutErrorResult(CheckoutPreviewOutput{
 			Summary:                summary,
 			Status:                 "blocked",
 			RequestedDeliveryMode:  deliveryMode,
@@ -136,7 +136,7 @@ func (tc *ToolCtx) handleCheckoutPreview(ctx context.Context, _ *mcp.CallToolReq
 				Message:   "Remove or replace the unavailable items before retrying checkout preview.",
 				Retryable: false,
 			},
-		}, nil
+		})
 	}
 
 	payload, buildWarnings, err := checkoutpayload.Build(
@@ -168,7 +168,7 @@ func (tc *ToolCtx) handleCheckoutPreview(ctx context.Context, _ *mcp.CallToolReq
 			deliveryMode,
 			strings.Join(deliveryState.AvailableModes, ", "),
 		)
-		return checkoutErrorResult(summary), CheckoutPreviewOutput{
+		return checkoutErrorResult(CheckoutPreviewOutput{
 			Summary:                summary,
 			Status:                 "delivery_mode_unavailable",
 			RequestedDeliveryMode:  deliveryMode,
@@ -184,7 +184,7 @@ func (tc *ToolCtx) handleCheckoutPreview(ctx context.Context, _ *mcp.CallToolReq
 				Retryable: false,
 			},
 			Warnings: buildWarnings,
-		}, nil
+		})
 	}
 	return nil, CheckoutPreviewOutput{
 		Summary:                "checkout preview for venue " + venueID,
@@ -209,11 +209,15 @@ func normalizeCheckoutDeliveryMode(raw string) (string, error) {
 	return mode, nil
 }
 
-func checkoutErrorResult(summary string) *mcp.CallToolResult {
+// checkoutErrorResult reports a blocked checkout as a tool error that still
+// carries the typed output. The SDK does not derive StructuredContent from the
+// output of an error result, so it has to be set here.
+func checkoutErrorResult(out CheckoutPreviewOutput) (*mcp.CallToolResult, CheckoutPreviewOutput, error) {
 	return &mcp.CallToolResult{
-		Content: []mcp.Content{&mcp.TextContent{Text: summary}},
-		IsError: true,
-	}
+		Content:           []mcp.Content{&mcp.TextContent{Text: out.Summary}},
+		StructuredContent: out,
+		IsError:           true,
+	}, out, nil
 }
 
 func checkoutUnavailableItems(issues []catalogitem.ValidationIssue, basket map[string]any) []CheckoutUnavailableItem {
