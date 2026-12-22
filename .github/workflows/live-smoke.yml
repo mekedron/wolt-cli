@@ -61,7 +61,8 @@ jobs:
   smoke:
     name: Smoke live CLI and MCP endpoints
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    # Leaves room for the rate-limit retry budget in live-smoke.sh.
+    timeout-minutes: 20
 
     env:
       # Optional repository variables let forks run the same smoke in any
