@@ -96,44 +96,8 @@ body {
 }
 
 /* ============================================================
-   Navbar: Donate + GitHub buttons (match landing-page design)
+   Navbar: GitHub button (match landing-page design)
    ============================================================ */
-
-.navbar__item.navbar-donate,
-.navbar-donate {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  height: 34px;
-  padding: 0 14px;
-  margin: 0 6px;
-  border-radius: 999px;
-  background: linear-gradient(135deg, #FFDD00 0%, #FFB800 100%);
-  color: #1A1300 !important;
-  font-weight: 700;
-  font-size: 13.5px;
-  letter-spacing: -0.005em;
-  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.04),
-    0 6px 14px -8px rgba(255, 180, 0, 0.55);
-  transition: transform 0.12s ease, box-shadow 0.15s ease,
-    background 0.15s ease;
-}
-.navbar-donate:hover {
-  background: linear-gradient(135deg, #FFE733 0%, #FFC833 100%);
-  color: #1A1300 !important;
-  transform: translateY(-1px);
-  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.04),
-    0 10px 20px -8px rgba(255, 180, 0, 0.7);
-  text-decoration: none;
-}
-.navbar-donate::before {
-  content: '';
-  width: 14px;
-  height: 14px;
-  background-color: currentColor;
-  -webkit-mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round' d='M5 10h12v5a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4v-5Zm12 1h2a2.5 2.5 0 0 1 0 5h-2M8 3c0 1 1 1 1 2s-1 1-1 2M12 3c0 1 1 1 1 2s-1 1-1 2'/></svg>") no-repeat center / contain;
-          mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round' d='M5 10h12v5a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4v-5Zm12 1h2a2.5 2.5 0 0 1 0 5h-2M8 3c0 1 1 1 1 2s-1 1-1 2M12 3c0 1 1 1 1 2s-1 1-1 2'/></svg>") no-repeat center / contain;
-}
 
 .navbar-github {
   display: inline-flex;
@@ -175,9 +139,8 @@ body {
   border-color: rgba(255, 255, 255, 0.55);
 }
 
-/* Hide the labels Donate/GitHub from collapsing too aggressively on mobile */
+/* Keep the GitHub button from collapsing too aggressively on mobile */
 @media (max-width: 996px) {
-  .navbar-donate,
   .navbar-github {
     margin: 4px 8px;
   }

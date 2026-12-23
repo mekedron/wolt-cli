@@ -1349,31 +1349,13 @@ function Support() {
             Community-built
           </span>
           <h2 id="support-h" className="support__title">
-            If wolt-cli saved you a tab, buy me a coffee.
+            If wolt-cli saved you a tab, keep your coffee.
           </h2>
           <p className="support__lede">
             wolt-cli is built and maintained by one developer in their free time — MIT
-            licensed, free forever, no telemetry, no upsells. If it makes your terminal
-            a little better, a small tip keeps it caffeinated.
+            licensed, free forever, no telemetry, no upsells. I live in Finland, where making software for free is perfectly legal, but asking for a coffee in return is unlicensed money collection. So please keep your gratitude strictly non-monetary. A GitHub star is, as far as I know, still legal.
           </p>
           <div className="support__ctas">
-            <a
-              className="btn btn--coffee btn--lg"
-              href="https://buymeacoffee.com/mekedron"
-              target="_blank"
-              rel="noopener noreferrer">
-              <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
-                <path
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="1.8"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  d="M5 10h12v5a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4v-5Zm12 1h2a2.5 2.5 0 0 1 0 5h-2M8 3c0 1 1 1 1 2s-1 1-1 2M12 3c0 1 1 1 1 2s-1 1-1 2"
-                />
-              </svg>
-              Buy me a coffee
-            </a>
             <a
               className="btn btn--ghost btn--lg btn--on-warm"
               href="https://github.com/mekedron/wolt-cli"
@@ -1392,42 +1374,41 @@ function Support() {
             By{' '}
             <a href="https://github.com/mekedron" target="_blank" rel="noopener noreferrer">
               @mekedron
-            </a>{' '}
-            · 100% of tips go to keeping the project alive.
+            </a>
           </p>
         </div>
 
-        <aside className="support__card" aria-label="What support unlocks">
+        <aside className="support__card" aria-label="Ways to help">
           <header>
-            <span className="support__card-eyebrow">What your tip funds</span>
+            <span className="support__card-eyebrow">What the law still allows</span>
           </header>
           <ul className="support__list">
             <li>
               <span className="support__dot" aria-hidden="true" />
               <div>
-                <strong>New commands</strong>
-                <span>discovery filters, batch carts, exports</span>
+                <strong>A GitHub star</strong>
+                <span>free of charge, no licence needed</span>
               </div>
             </li>
             <li>
               <span className="support__dot" aria-hidden="true" />
               <div>
-                <strong>API drift fixes</strong>
-                <span>quick patches when endpoints change</span>
+                <strong>A bug report</strong>
+                <span>especially when endpoints change</span>
               </div>
             </li>
             <li>
               <span className="support__dot" aria-hidden="true" />
               <div>
-                <strong>Docs &amp; examples</strong>
-                <span>real recipes, jq one-liners, scripts</span>
+                <strong>A pull request</strong>
+                <span>code is not a currency, so far</span>
               </div>
             </li>
             <li>
               <span className="support__dot" aria-hidden="true" />
               <div>
-                <strong>Coffee, honestly</strong>
-                <span>literal coffee. it helps. a lot.</span>
+                <strong>Not a coffee</strong>
+                <span>literally not a coffee. sorry.</span>
               </div>
             </li>
           </ul>

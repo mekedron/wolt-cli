@@ -106,13 +106,6 @@ const config: Config = {
           label: 'Docs',
         },
         {
-          href: 'https://buymeacoffee.com/mekedron',
-          label: 'Donate',
-          position: 'right',
-          className: 'navbar-donate',
-          'aria-label': 'Buy me a coffee',
-        },
-        {
           href: 'https://github.com/mekedron/wolt-cli',
           position: 'right',
           className: 'navbar-github',

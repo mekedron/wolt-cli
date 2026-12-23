@@ -198,19 +198,6 @@
 .wcli-home .btn--ghost:hover { background: var(--bg-2); border-color: var(--fg); }
 .wcli-home .btn--lg { height: 48px; padding: 0 22px; font-size: 15px; border-radius: 999px; }
 
-.wcli-home .btn--coffee {
-  background: linear-gradient(135deg, #FFDD00 0%, #FFB800 100%);
-  color: #1A1300;
-  border-color: transparent;
-  box-shadow: 0 2px 0 rgba(0,0,0,0.05), 0 12px 28px -10px rgba(255,180,0,0.55);
-  font-weight: 700;
-}
-.wcli-home .btn--coffee:hover {
-  background: linear-gradient(135deg, #FFE733 0%, #FFC833 100%);
-  color: #1A1300;
-  transform: translateY(-1px);
-  box-shadow: 0 2px 0 rgba(0,0,0,0.05), 0 16px 32px -10px rgba(255,180,0,0.7);
-}
 .wcli-home .btn--on-warm {
   background: rgba(255,255,255,0.6);
   border-color: rgba(26,19,0,0.15);
@@ -1338,7 +1325,7 @@
 .wcli-home .cta .cmd { margin: 0 auto 24px; max-width: 520px; }
 
 /* ============================================================
-   SUPPORT (Buy me a coffee)
+   SUPPORT
    ============================================================ */
 
 .wcli-home .support {
